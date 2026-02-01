@@ -1,0 +1,102 @@
+/* 1. RESET BÁSICO (Importante para que no haya bordes blancos extraños) */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #0e0e0e; /* Tu color negro de fondo */
+  font-family: 'Segoe UI', sans-serif;
+  color: white;
+  overflow-x: hidden; /* Evita scroll horizontal indeseado */
+}
+
+/* 2. ESTO ES LO QUE TE FALTA: Forzar a React a usar toda la pantalla */
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- NAVBAR (BARRA DE NAVEGACIÓN) --- */
+.navbar {
+  width: 100%;           /* Ocupa todo el ancho de la ventana */
+  background-color: #0e0e0e;
+  border-bottom: 2px solid #753AAA; /* Línea morada */
+  display: flex;         /* Centramos el contenido interior */
+  justify-content: center; 
+  padding: 1rem 0;
+}
+
+.navbar-content {
+  width: 100%;
+  max-width: 1200px;     /* Ancho máximo del contenido (no de la barra) */
+  padding: 0 20px;       /* Margen lateral para que no toque los bordes en pantallas chicas */
+  display: flex;
+  justify-content: space-between; /* Logo a la izq, links a la der */
+  align-items: center;
+}
+
+.logo {
+  color: #753AAA;
+  font-size: 1.5rem;
+  margin: 0;
+  font-weight: bold;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;             /* Espacio entre enlaces */
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: white;
+  font-size: 1rem;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #753AAA;
+}
+
+/* --- CONTENEDOR PRINCIPAL DE LAS PÁGINAS --- */
+.container {
+  width: 100%;
+  max-width: 1200px;     /* El mismo ancho que el navbar para que se alineen */
+  margin: 0 auto;        /* ESTO CENTRA EL CONTENIDO EN LA PANTALLA */
+  padding: 40px 20px;
+  flex: 1;               /* Empuja el footer hacia abajo si tuvieras uno */
+}
+
+.title {
+  color: #753AAA;
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  border-left: 5px solid #753AAA;
+  padding-left: 15px;
+}
+
+/* --- GRID DE TARJETAS (SOLUCIÓN PARA QUE NO SE VEAN EN LISTA) --- */
+.page-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Mágico: crea columnas auto */
+  gap: 30px;
+  width: 100%;
+}
+
+.card-box {
+  background-color: #151515;
+  border: 1px solid #333;
+  padding: 20px;
+  border-radius: 10px;
+  min-height: 150px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}

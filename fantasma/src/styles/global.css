@@ -1,0 +1,93 @@
+/* --- CSS GLOBAL NECESARIO --- */
+:root {
+  --morado: #753AAA;
+  --negro: #0e0e0e;
+  --blanco: #ffffff;
+}
+.p{
+    color: #753AAA;
+}
+body {
+  margin: 0;
+  background: var(--negro);
+  font-family: 'Segoe UI', sans-serif;
+  color: var(--blanco);
+}
+
+/* NAVBAR DE ESCRITORIO */
+.navbar {
+  background: var(--negro);
+  border-bottom: 2px solid var(--morado);
+  padding: 15px 0;
+  width: 100%;
+}
+
+.navbar-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex; /* Alinea logo y links */
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Esto asegura que la imagen del logo tenga un tamaño controlado */
+.logo-img {
+  height: 140px; /* Ajusta este número según el tamaño de tu barra */
+  width: auto;  /* Mantiene la proporción para que no se estire */
+  vertical-align: middle; /* Alinea la imagen con el texto si hubiera */
+  display: block; /* Ayuda a quitar espacios extraños */
+  object-fit: contain;
+}
+
+/* Opcional: Si quieres quitar el margen del h2 para que ajuste perfecto */
+.logo {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--blanco);
+  font-weight: bold;
+}
+
+.nav-links a:hover { color: var(--morado); }
+
+/* GRID PARA TARJETAS */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px;
+  position: relative; /* Para que el z-index de la lluvia funcione bien respecto al contenido */
+  z-index: 1;
+}
+
+.page-grid {
+  display: grid;
+  /* Esto crea columnas automáticas de mínimo 300px */
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.card-box {
+  background: #151515;
+  border: 1px solid var(--morado);
+  border-radius: 12px;
+  padding: 20px;
+  min-height: 150px;
+}
+.texto{
+    color: #753AAA;
+}
